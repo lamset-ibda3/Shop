@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة إدارة المحلات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#0f3b2e; --green2:#154a3a; --gold:#c9a227; --gold2:#a8852c;
+    --cream:#fbf8f1; --line:#e8dfc9; --ink:#1f2a26; --muted:#6b7570;
+    --red:#9c3b2a; --redsoft:#fdf2f0; --ok:#1c6b4a; --oksoft:#eef6f1;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--cream);color:var(--ink)}
+  body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;font-size:15px;line-height:1.7;-webkit-text-size-adjust:100%}
+  h1,h2,h3,button,input,label{font-family:"Noto Kufi Arabic","Noto Sans Arabic",Tahoma,sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+  header{display:flex;align-items:center;gap:12px;margin:6px 0 18px}
+  .mark{width:40px;height:40px;border-radius:11px;background:var(--green);position:relative;flex:0 0 auto}
+  .mark::after{content:"";position:absolute;inset:10px;border:2px solid var(--gold);border-radius:4px}
+  header .t{flex:1}
+  header b{display:block;font-size:17px;color:var(--green)}
+  header span{display:block;font-size:12px;color:var(--muted)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  .card h2{font-size:15px;color:var(--green);margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--gold)}
+  label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+  input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:15px;color:var(--ink)}
+  input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.16)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px 16px;border:0;border-radius:11px;background:var(--green);color:#fff;font-size:14.5px;font-weight:600;cursor:pointer;margin-top:14px}
+  .btn:active{transform:translateY(1px)}
+  .btn.gold{background:var(--gold);color:#221c07}
+  .btn.ghost{background:#fff;color:var(--green);border:1px solid var(--line)}
+  .btn.sm{width:auto;padding:7px 12px;font-size:12.5px;margin:0;border-radius:9px}
+  .btn[disabled]{opacity:.55}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  .shop{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+  .shop .top{display:flex;align-items:center;gap:8px}
+  .shop .nm{flex:1;font-weight:700;color:var(--green)}
+  .chip{font-size:11px;padding:3px 9px;border-radius:20px;background:#f2efe6;color:var(--muted);white-space:nowrap}
+  .chip.on{background:var(--oksoft);color:var(--ok)}
+  .chip.off{background:var(--redsoft);color:var(--red)}
+  .chip.pend{background:#fbf6e6;color:var(--gold2)}
+  .shop .meta{font-size:12px;color:var(--muted);margin-top:6px;display:flex;gap:12px;flex-wrap:wrap}
+  .shop .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .note{border-radius:11px;padding:11px 13px;font-size:13px;margin:10px 0}
+  .note.ok{background:var(--oksoft);border:1px solid #cfe0d4;color:#14543a}
+  .note.err{background:var(--redsoft);border:1px solid #eccfc8;color:var(--red)}
+  .note.info{background:#fbf6e6;border:1px solid #e6d6a8;color:#7a5d15}
+  .hide{display:none !important}
+  .muted{color:var(--muted);font-size:12.5px}
+  .cred{background:var(--cream);border:1px dashed var(--gold);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:13px;word-break:break-all}
+  .cred b{color:var(--green)}
+  .spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .brbox{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+  .brow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid #f3eee1}
+  .brow:last-child{border-bottom:0}
+  .brow .bn{flex:1;font-size:13.5px;font-weight:600;color:var(--green)}
+  .brow .bm{font-size:11.5px;color:var(--muted);width:100%}
+  .chk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--ink)}
+  .chk input{width:auto;margin:0}
+  .limbox{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+  footer{text-align:center;font-size:11.5px;color:var(--muted);margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="mark"></div>
+    <div class="t">
+      <b>لوحة إدارة المحلات</b>
+      <span id="who">نسخة المحلات · لمسة إبداع</span>
+    </div>
+    <button class="btn ghost sm hide" id="out">خروج</button>
+  </header>
+
+  <div id="boot" class="card">
+    <p class="muted">بيتم التحميل…</p>
+  </div>
+
+  <div id="setup" class="card hide">
+    <h2>تجهيز أول مرة</h2>
+    <div class="note info">قبل ما اللوحة تشتغل، لازم القاعدة تعرف المحلات والمدير. الكود ده بيتلزق مرة واحدة في سوبابيز وبعدين خلاص.</div>
+    <p class="muted">١. اضغط نسخ الكود. ٢. افتح <a href="https://supabase.com/dashboard/project/awbquipmuhtrtywviotc/sql/new" target="_blank" rel="noopener">SQL Editor</a> في مشروع pos-cloud. ٣. الصقه ودوس Run. ٤. ارجع هنا واضغط تحقق.</p>
+    <button class="btn gold" id="copysql">نسخ كود التجهيز</button>
+    <textarea id="sqlbox" readonly spellcheck="false" style="width:100%;height:150px;margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:10px;font-family:ui-monospace,Menlo,monospace;font-size:11px;direction:ltr;text-align:left;background:#fff;color:#333"></textarea>
+    <button class="btn" id="checksql">تحقق من التجهيز</button>
+    <div id="setupmsg"></div>
+  </div>
+
+  <div id="login" class="card hide">
+    <h2>دخول المدير</h2>
+    <label>الإيميل</label>
+    <input id="le" type="email" inputmode="email" autocomplete="username" placeholder="you@example.com">
+    <label>الباسورد</label>
+    <input id="lp" type="password" autocomplete="current-password" placeholder="••••••••">
+    <button class="btn" id="loginbtn">دخول</button>
+    <div id="loginmsg"></div>
+    <p class="muted" style="margin-top:12px">أول مرة؟ اعمل حساب بنفسك من هنا، وبعد الدخول هيظهرلك زرار تفعيل حسابك كمدير.</p>
+    <button class="btn ghost" id="signupbtn">إنشاء حساب جديد</button>
+  </div>
+
+  <div id="claim" class="card hide">
+    <h2>تفعيل حساب المدير</h2>
+    <div class="note info">الحساب ده مسجل بس لسه مش مدير. لو إنت أول واحد على النسخة دي، اضغط تفعيل وخلاص.</div>
+    <button class="btn gold" id="claimbtn">فعّل حسابي كمدير</button>
+    <div id="claimmsg"></div>
+  </div>
+
+  <div id="app" class="hide">
+    <div class="card">
+      <h2>محل جديد</h2>
+      <label>اسم المحل</label>
+      <input id="f_shop" placeholder="محل الأناقة">
+      <label>اسم أول فرع</label>
+      <input id="f_branch" placeholder="الفرع الرئيسي">
+      <label>اسم صاحب المحل</label>
+      <input id="f_owner" placeholder="أحمد محمد">
+      <label>إيميل صاحب المحل</label>
+      <input id="f_email" type="email" inputmode="email" placeholder="owner@example.com">
+      <label>باسورد مؤقت</label>
+      <input id="f_pass" placeholder="6 حروف على الأقل">
+      <label>تليفون (اختياري)</label>
+      <input id="f_phone" inputmode="tel" placeholder="01xxxxxxxxx">
+      <label>عدد الفروع المسموح</label>
+      <input id="f_max" type="number" min="1" step="1" value="1" inputmode="numeric">
+      <label class="chk"><input id="f_wh" type="checkbox"> فيه مخزن رئيسي (بـ 10 آلاف زيادة)</label>
+      <p class="muted">المحل بيبدأ بالفرع الرئيسي بس. المخزن والفروع الزيادة بتفتحهم من هنا بعد ما يدفع.</p>
+      <button class="btn" id="createbtn">إنشاء المحل والحساب</button>
+      <div id="createmsg"></div>
+      <div id="credbox" class="hide"></div>
+    </div>
+
+    <div class="card">
+      <h2>المحلات <span class="chip" id="cnt">0</span></h2>
+      <div id="list"><p class="muted">لسه مفيش محلات.</p></div>
+      <button class="btn ghost" id="refresh" style="margin-top:6px">تحديث</button>
+    </div>
+  </div>
+
+  <footer>لوحة إدارة النسخة متعددة المحلات · بيانات المحلات معزولة بقواعد قاعدة البيانات</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const SB_URL = "https://awbquipmuhtrtywviotc.supabase.co";
+const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF3YnF1aXBtdWh0cnR5d3Zpb3RjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzNTI0NzYsImV4cCI6MjExMzkyODQ3Nn0.I3dYi_c63OvBCNMP41lLe8kB5C48-lqft9jtKPnRK_o";
+
+const $ = id => document.getElementById(id);
+const show = (id, on) => $(id).classList.toggle("hide", !on);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let sb = null, isAdmin = false;
+const SETUP_SQL = "begin;\ncreate table if not exists public.platform_admins (\n  user_id uuid primary key,\n  created_at timestamptz not null default now(),\n  note text not null default ''\n);\nalter table public.platform_admins enable row level security;\ncreate or replace function public.is_platform_admin() returns boolean\nlanguage sql stable security definer set search_path to public, auth as $$\n  select exists (select 1 from public.platform_admins a where a.user_id = public.my_uid())\n$$;\ncreate or replace function public.claim_platform_admin() returns jsonb\nlanguage plpgsql security definer set search_path to public, auth as $$\ndeclare v uuid := public.my_uid();\nbegin\n  if v is null then raise exception 'not signed in'; end if;\n  if exists (select 1 from public.platform_admins where user_id = v) then return jsonb_build_object('ok', true, 'already', true); end if;\n  if exists (select 1 from public.platform_admins) then raise exception 'platform admin already exists'; end if;\n  insert into public.platform_admins (user_id, note) values (v, 'first admin');\n  return jsonb_build_object('ok', true, 'created', true);\nend $$;\ngrant execute on function public.is_platform_admin() to authenticated, service_role;\ngrant execute on function public.claim_platform_admin() to authenticated, service_role;\ncommit;\n";
+
+function msg(el, kind, text){
+  $(el).innerHTML = text ? `<div class="note ${kind}">${esc(text)}</div>` : "";
+}
+
+async function layerReady(){
+  const r = await sb.rpc("is_platform_admin");
+  if (r.error && /PGRST202|Could not find|does not exist|schema cache/i.test(r.error.message)) return false;
+  return true;
+}
+
+function showSetup(){
+  show("boot", false); show("login", false); show("claim", false); show("app", false); show("setup", true);
+  $("sqlbox").value = SETUP_SQL;
+}
+
+async function boot(){
+  if (!window.supabase) { show("boot", true); $("boot").innerHTML = '<div class="note err">مكتبة الاتصال ما اتحمّلتش. افتح الصفحة والنت شغال.</div>'; return; }
+  sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+  if (!(await layerReady())) { showSetup(); return; }
+  const { data } = await sb.auth.getSession();
+  if (data && data.session) afterLogin();
+  else { show("boot", false); show("login", true); }
+}
+
+$("copysql").onclick = async () => {
+  const box = $("sqlbox");
+  try { await navigator.clipboard.writeText(SETUP_SQL); $("copysql").textContent = "اتنسخ"; }
+  catch (e) { box.focus(); box.select(); document.execCommand("copy"); $("copysql").textContent = "اتنسخ"; }
+  setTimeout(() => { $("copysql").textContent = "نسخ كود التجهيز"; }, 2500);
+};
+
+$("checksql").onclick = async () => {
+  msg("setupmsg", "info", "بنتحقق…");
+  if (await layerReady()) { msg("setupmsg", "ok", "تمام، التجهيز خلص."); setTimeout(() => location.reload(), 800); }
+  else msg("setupmsg", "err", "لسه مش جاهز. تأكد إن الكود اتنفذ في مشروع pos-cloud من غير أخطاء.");
+};
+
+async function afterLogin(){
+  show("boot", false); show("login", false);
+  const { data } = await sb.auth.getUser();
+  const email = data && data.user ? data.user.email : "";
+  $("who").textContent = email ? ("مدير · " + email) : "نسخة المحلات";
+  show("out", true);
+  const r = await sb.rpc("is_platform_admin");
+  isAdmin = (r.data === true);
+  if (isAdmin) { show("claim", false); show("app", true); loadShops(); }
+  else { show("app", false); show("claim", true); }
+}
+
+$("loginbtn").onclick = async () => {
+  const e = $("le").value.trim(), p = $("lp").value;
+  if (!e || !p) return msg("loginmsg", "err", "اكتب الإيميل والباسورد");
+  msg("loginmsg", "info", "");
+  $("loginbtn").disabled = true;
+  const { error } = await sb.auth.signInWithPassword({ email: e, password: p });
+  $("loginbtn").disabled = false;
+  if (error) return msg("loginmsg", "err", error.message);
+  afterLogin();
+};
+
+$("signupbtn").onclick = async () => {
+  const e = $("le").value.trim(), p = $("lp").value;
+  if (!e || !p) return msg("loginmsg", "err", "اكتب الإيميل والباسورد الأول");
+  if (p.length < 6) return msg("loginmsg", "err", "الباسورد 6 حروف على الأقل");
+  $("signupbtn").disabled = true;
+  const { error } = await sb.auth.signUp({ email: e, password: p });
+  $("signupbtn").disabled = false;
+  if (error) return msg("loginmsg", "err", error.message);
+  msg("loginmsg", "ok", "الحساب اتعمل. لو طلب منك تأكيد الإيميل، أكده وبعدين ادخل.");
+};
+
+$("claimbtn").onclick = async () => {
+  const { data, error } = await sb.rpc("claim_platform_admin");
+  if (error) return msg("claimmsg", "err", error.message);
+  msg("claimmsg", "ok", "تمام، بقيت مدير.");
+  afterLogin();
+};
+
+$("out").onclick = async () => { await sb.auth.signOut(); location.reload(); };
+
+function statusChip(st){
+  if (st === "active") return '<span class="chip on">شغال</span>';
+  if (st === "paused") return '<span class="chip off">موقوف</span>';
+  if (st === "closed") return '<span class="chip off">مقفول</span>';
+  return '<span class="chip pend">مستني صاحبه</span>';
+}
+
+let SHOPS = {};
+
+function branchRow(b, shopId){
+  const meta = b.archived ? "مؤرشف ومخفي من التطبيق" : `فواتير ${b.sales} · ورديات ${b.shifts} · استلام ${b.receipts}${b.workers ? " · عمال " + b.workers : ""}`;
+  const tag = b.is_warehouse ? '<span class="chip pend">مخزن</span>' : (b.is_default ? '<span class="chip">أساسي</span>' : "");
+  return `<div class="brow">
+    <div class="bn">${esc(b.name)} ${tag}${b.archived ? ' <span class="chip off">مؤرشف</span>' : ""}</div>
+    <div class="bm">${esc(meta)}</div>
+    ${b.archived ? "" : `<button class="btn ghost sm" data-act="brdel" data-branch="${esc(b.id)}" data-shop="${esc(shopId)}" data-n="${esc(b.name)}" style="color:var(--red)">حذف</button>`}
+  </div>`;
+}
+
+function renderShops(rows){
+  SHOPS = {};
+  (rows || []).forEach(s => { SHOPS[s.id] = s; });
+  $("cnt").textContent = rows.length;
+  if (!rows.length) { $("list").innerHTML = '<p class="muted">لسه مفيش محلات.</p>'; return; }
+  $("list").innerHTML = rows.map(s => `
+    <div class="shop" data-id="${esc(s.id)}">
+      <div class="top">
+        <div class="nm">${esc(s.name)}</div>
+        ${statusChip(s.status)}
+      </div>
+      <div class="meta">
+        <span>${esc(s.owner_email || "من غير صاحب")}</span>
+        <span>${esc(s.owner_name || "")}</span>
+        <span>فروع ${s.branches_used}/${s.max_branches}${s.has_warehouse ? " + مخزن" : ""}</span>
+        <span>منتجات ${s.products}</span>
+        <span>فواتير ${s.sales}</span>
+      </div>
+      <div class="acts">
+        ${s.status === "active"
+          ? `<button class="btn ghost sm" data-act="pause" data-id="${esc(s.id)}">إيقاف</button>`
+          : (s.status === "pending"
+            ? `<span class="chip pend">مستني صاحبه يعمل حساب</span>`
+            : `<button class="btn ghost sm" data-act="resume" data-id="${esc(s.id)}">تنشيط</button>`)}
+        <button class="btn ghost sm" data-act="brs" data-id="${esc(s.id)}">الفروع</button>
+        <button class="btn ghost sm" data-act="lim" data-id="${esc(s.id)}">الحدود</button>
+        <button class="btn ghost sm" data-act="del" data-id="${esc(s.id)}" data-name="${esc(s.name)}" style="color:var(--red)">حذف</button>
+      </div>
+      <div class="brbox hide" id="box_${esc(s.id)}"></div>
+    </div>`).join("");
+}
+window.renderShops = renderShops;
+
+async function loadShops(){
+  const { data, error } = await sb.rpc("admin_list_shops");
+  if (error) { $("list").innerHTML = `<div class="note err">${esc(error.message)}</div>`; return; }
+  renderShops(data || []);
+}
+
+async function showBranches(shopId){
+  const box = $("box_" + shopId);
+  if (!box) return;
+  if (!box.classList.contains("hide")) { box.classList.add("hide"); return; }
+  box.classList.remove("hide");
+  box.innerHTML = '<p class="muted">بتحميل الفروع…</p>';
+  const { data, error } = await sb.rpc("admin_shop_branches", { p_shop: shopId });
+  if (error) { box.innerHTML = `<div class="note err">${esc(error.message)}</div>`; return; }
+  const d = data || {};
+  const rows = (d.branches || []).map(b => branchRow(b, shopId)).join("");
+  box.innerHTML = rows + `<p class="muted" style="margin-top:8px">الفرع الفاضي بيتشال خالص، واللي عليه حركة بيتأرشف ويختفي وبياناته بتفضل. الاتنين بيفكّوا مكان في الخطة.</p>`;
+}
+
+function limitsForm(shopId){
+  const box = $("box_" + shopId);
+  const s = SHOPS[shopId] || {};
+  if (!box) return;
+  box.classList.remove("hide");
+  box.innerHTML = `<div class="limbox">
+    <label class="chk"><input id="lw_${esc(shopId)}" type="checkbox" ${s.has_warehouse ? "checked" : ""}> فيه مخزن رئيسي</label>
+    <label>عدد الفروع المسموح</label>
+    <input id="lm_${esc(shopId)}" type="number" min="1" step="1" value="${Number(s.max_branches || 1)}" inputmode="numeric">
+    <button class="btn sm gold" data-act="limsave" data-id="${esc(shopId)}">حفظ الحدود</button>
+  </div>`;
+}
+
+$("refresh").onclick = loadShops;
+
+$("list").onclick = async (ev) => {
+  const b = ev.target.closest("button[data-act]");
+  if (!b) return;
+  const id = b.dataset.id, act = b.dataset.act;
+  if (act === "brs") return showBranches(id);
+  if (act === "lim") return limitsForm(id);
+  if (act === "limsave") {
+    const wh = $("lw_" + id) ? $("lw_" + id).checked : false;
+    const mx = Number($("lm_" + id) ? $("lm_" + id).value : 1) || 1;
+    b.disabled = true;
+    const { error } = await sb.rpc("admin_set_shop_limits", { p_shop: id, p_has_warehouse: wh, p_max_branches: mx });
+    b.disabled = false;
+    if (error) return alert(error.message);
+    await loadShops();
+    showBranches(id);
+    return;
+  }
+  if (act === "brdel") {
+    const branchId = b.dataset.branch, shopId = b.dataset.shop, nm = b.dataset.n || "";
+    if (!confirm("هتشيل فرع " + nm + "؟ لو عليه حركة هيتأرشف ويختفي وبياناته تفضل، ولو فاضي هيتشال خالص.")) return;
+    b.disabled = true;
+    const { error } = await sb.rpc("admin_branch_remove", { p_branch: branchId });
+    b.disabled = false;
+    if (error) return alert(error.message);
+    await loadShops();
+    showBranches(shopId);
+    return;
+  }
+  if (act === "del"){
+    if (!confirm("هتحذف محل " + (b.dataset.name || "") + " وكل بياناته. متأكد؟")) return;
+    if (!confirm("آخر تأكيد: الحذف مفيش رجوع فيه.")) return;
+    const { error } = await sb.rpc("admin_delete_shop", { p_shop: id });
+    if (error) alert(error.message);
+    return loadShops();
+  }
+  const st = act === "pause" ? "paused" : "active";
+  const { error } = await sb.rpc("admin_set_shop_status", { p_shop: id, p_status: st });
+  if (error) alert(error.message);
+  loadShops();
+};
+
+$("createbtn").onclick = async () => {
+  const shop = $("f_shop").value.trim();
+  const branch = $("f_branch").value.trim();
+  const owner = $("f_owner").value.trim();
+  const email = $("f_email").value.trim().toLowerCase();
+  const pass = $("f_pass").value;
+  const phone = $("f_phone").value.trim();
+  msg("createmsg", "info", ""); show("credbox", false);
+  if (!shop) return msg("createmsg", "err", "اكتب اسم المحل");
+  if (!email) return msg("createmsg", "err", "اكتب إيميل صاحب المحل");
+  if (pass.length < 6) return msg("createmsg", "err", "الباسورد المؤقت 6 حروف على الأقل");
+
+  $("createbtn").disabled = true;
+  try {
+    const r = await sb.rpc("admin_create_shop", {
+      p_name: shop, p_branch: branch || "الفرع الرئيسي",
+      p_owner_name: owner, p_owner_email: email, p_phone: phone, p_password: pass,
+      p_has_warehouse: !!($("f_wh") && $("f_wh").checked),
+      p_max_branches: Math.max(1, Number(($("f_max") && $("f_max").value) || 1))
+    });
+    if (r.error) {
+      const m = r.error.message || "";
+      if (/Could not find the function|PGRST202/i.test(m)) throw new Error("القاعدة لسه على النسخة القديمة. نفّذ ملف التحديث في SQL Editor وبعدين جرب تاني.");
+      throw new Error(m);
+    }
+    const d = r.data || {};
+    msg("createmsg", "ok", "المحل اتعمل بالفرع الرئيسي وحساب صاحبه اتظبط، والدخول شغال بالباسورد ده على طول من غير إيميل. الفروع الزيادة والمخزن تفتحهم من «الحدود» بعد ما يدفع.");
+    $("credbox").className = "cred";
+    $("credbox").innerHTML = `<b>بيانات الدخول اللي تبعتها لصاحب المحل</b><br>المحل: ${esc(shop)}<br>الإيميل: ${esc(email)}<br>الباسورد: ${esc(pass)}` +
+      (d.reused_account ? `<br><span class="muted">الحساب ده كان موجود قبل كده، والباسورد اتغيّر للجديد.</span>` : "") +
+      `<div style="margin-top:8px"><button class="btn ghost sm" id="copycred">نسخ البيانات</button></div>`;
+    show("credbox", true);
+    $("copycred").onclick = () => {
+      const t = `المحل: ${shop}\nالإيميل: ${email}\nالباسورد: ${pass}`;
+      navigator.clipboard.writeText(t).then(() => { $("copycred").textContent = "اتنسخت"; }).catch(() => {});
+    };
+    $("f_shop").value = ""; $("f_branch").value = ""; $("f_owner").value = ""; $("f_email").value = ""; $("f_pass").value = ""; $("f_phone").value = "";
+    if ($("f_max")) $("f_max").value = "1"; if ($("f_wh")) $("f_wh").checked = false;
+    loadShops();
+  } catch (e) {
+    msg("createmsg", "err", e.message || String(e));
+  }
+  $("createbtn").disabled = false;
+};
+
+boot();
+</script>
+</body>
+</html>
