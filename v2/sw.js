@@ -1,5 +1,5 @@
 // App shell cache so the app opens with no internet. No shop data is stored here.
-const CACHE = 'shop-v2-shell-34';
+const CACHE = 'shop-v2-shell-35';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'zxing.min.js'];
 const CDN = ['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', 'https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js'];
 self.addEventListener('install', e => {
