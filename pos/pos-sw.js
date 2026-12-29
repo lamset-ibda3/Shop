@@ -1,5 +1,5 @@
 /* نسخة 1.6 — كاش التطبيق بس. بيانات المحل ما بتتخزنش هنا. */
-const CACHE = 'pos-cloud-shell-1.6';
+const CACHE = 'pos-cloud-shell-1.7';
 const PAGE = './pos-cloud.html';
 const CDN = [
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js',

@@ -1237,7 +1237,7 @@ function resHtml() {
 const METHOD_KEYS = ["cash", "vodafone", "instapay"];
 const isSplit = (c, t) => c.split && t.total > 0;
 const payRem = (c, t) => r2(t.total - METHOD_KEYS.reduce((a, m) => a + Math.max(num(c.amts[m]), 0), 0));
-const paidVal = (c, t) => isSplit(c, t) ? r2(METHOD_KEYS.reduce((a, m) => a + Math.max(num(c.amts[m]), 0), 0)) : (c.paid === "" ? r2(t.total) : r2(num(c.paid)));
+const paidVal = (c, t) => t.total < 0 ? r2(t.total) : isSplit(c, t) ? r2(METHOD_KEYS.reduce((a, m) => a + Math.max(num(c.amts[m]), 0), 0)) : (c.paid === "" ? r2(t.total) : r2(num(c.paid)));
 const creditRem = (c, t) => r2(t.total - paidVal(c, t));
 const wantCredit = (c, t) => t.total > 0.004 && creditRem(c, t) > 0.004;
 const overPay = (c, t) => creditRem(c, t) < -0.004;
@@ -1518,7 +1518,7 @@ async function checkout(btn) {
   if (!c.lines.length) return;
   const t = cartCalc();
   const paid = paidVal(c, t), credit = wantCredit(c, t), over = overPay(c, t), need = needCust(c, t);
-  const payments = paid <= 0 ? [] : isSplit(c, t) ? METHOD_KEYS.map(m => ({ method: m, amount: r2(Math.max(num(c.amts[m]), 0)) })).filter(x => x.amount > 0) : [{ method: c.method, amount: r2(paid) }];
+  const payments = t.total < 0 ? [{ method: c.method, amount: r2(t.total) }] : paid <= 0 ? [] : isSplit(c, t) ? METHOD_KEYS.map(m => ({ method: m, amount: r2(Math.max(num(c.amts[m]), 0)) })).filter(x => x.amount > 0) : [{ method: c.method, amount: r2(paid) }];
   if (over && !c.cust) return toast("الزيادة لازم تتحول لرصيد عميل: اختار العميل.", true);
   if (credit && !c.cust) return toast("اختار العميل اللي هيتسجل عليه الباقي.", true);
   if (credit && t.hasR) return toast("المرتجع مينفعش يبقى آجل. اعمل الفاتورة كاملة وبعدين رجّع.", true);
@@ -1590,7 +1590,7 @@ function homeExpHtml(sh) {
   return `<div class="card" style="margin-top:12px"><div class="row between"><b>مصروفات ورديتك</b><b class="num">${money(shiftExp(sh.id))}</b></div>
     <div class="stack" style="margin-top:8px;gap:8px">${L.map(e => `<div class="row between small"><span>${EXP_KINDS[e.kind] || ""}: ${esc(e.note)}${e.pending ? " (معلّق)" : ""}</span><span class="row" style="gap:8px"><b class="num">${money(e.amount)}</b><button class="btn ghost sm" style="background:var(--bg2,#0001);color:inherit" data-act="voidexp" data-id="${esc(e.id)}">مسح</button></span></div>`).join("")}</div></div>`;
 }
-const APP_VER = "7";
+const APP_VER = "8";
 async function forceUpdate() {
   if (offNow()) return toast("محتاج نت عشان التحديث", true);
   try { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(r => r.unregister())); const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } catch (e) { }
